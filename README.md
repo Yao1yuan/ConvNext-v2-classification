@@ -1,27 +1,31 @@
+# Fully Convolutional Masked Autoencoder (FCMAE) Framework
 
-全卷积掩码自编码器（FCMAE）框架是一种基于卷积神经网络的自监督学习方法，它的思想是在输入图像上随机掩盖一些区域，然后让模型尝试恢复被掩盖的部分。这样可以迫使模型学习到图像的全局和局部特征，从而提高其泛化能力。
+The Fully Convolutional Masked Autoencoder (FCMAE) framework is a self-supervised learning method based on Convolutional Neural Networks (CNNs). Its core idea is to randomly mask certain regions of an input image and task the model with reconstructing the missing parts. This forces the model to learn both global and local features of the image, thereby improving its generalization capabilities.
 
-FCMAE 框架与传统的掩码自编码器（MAE）框架相比，有两个优势：一是它使用了全卷积结构，而不是使用全连接层来生成掩码和重建图像，这样可以减少参数量和计算量，同时保持空间信息；二是它使用了多尺度掩码策略，而不是使用固定大小的掩码，这样可以增加模型对不同尺度特征的感知能力。
-[FCMAE(fully convolutional masked autoencoder framework)](https://github.com/Jacky-Android/convnext-v2-pytorch/blob/main/fcmae_model.py)
+Compared to the traditional Masked Autoencoder (MAE) framework, FCMAE offers two key advantages:
+1.  **Fully Convolutional Structure**: It replaces fully connected layers with a fully convolutional architecture for mask generation and image reconstruction. This reduces parameter count and computational complexity while preserving spatial information.
+2.  **Multi-scale Masking Strategy**: Instead of using fixed-size masks, it employs a multi-scale strategy, enhancing the model's ability to perceive features across different scales.
 
-![image](https://github.com/Jacky-Android/convnext-v2-pytorch/assets/55181594/cb3f3944-c0b6-4bba-86b3-d38f75fadcc6)
+[FCMAE (fully convolutional masked autoencoder framework) Source Code](https://github.com/Jacky-Android/convnext-v2-pytorch/blob/main/fcmae_model.py)
 
+![FCMAE Architecture](https://github.com/Jacky-Android/convnext-v2-pytorch/assets/55181594/cb3f3944-c0b6-4bba-86b3-d38f75fadcc6)
 
-## 代码使用简介
-[参考代码](https://github.com/facebookresearch/ConvNeXt-V2)
+## Usage Guide
 
-[论文ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders](https://arxiv.org/abs/2301.00808)
+[Reference Code](https://github.com/facebookresearch/ConvNeXt-V2)
 
+[Paper: ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders](https://arxiv.org/abs/2301.00808)
 
-1. 在`train.py`脚本中将`--data-path`设置成图片文件夹绝对路径
-2. 下载预训练权重，在`model.py`文件中每个模型都有提供预训练权重的下载地址，根据自己使用的模型下载对应预训练权重
-3. 在`train.py`脚本中将`--weights`参数设成下载好的预训练权重路径
-4. 设置好数据集的路径`--data-path`以及预训练权重的路径`--weights`就能使用`train.py`脚本开始训练了(训练过程中会自动生成`class_indices.json`文件)
-5. 在`predict.py`脚本中导入和训练脚本中同样的模型，并将`model_weight_path`设置成训练好的模型权重路径(默认保存在weights文件夹下)
-6. 在`predict.py`脚本中将`img_path`设置成你自己需要预测的图片的文件夹绝对路径，最后生成results.csv
-7. 设置好权重路径`model_weight_path`和预测的图片路径`img_path`就能使用`predict.py`脚本进行预测了
+1.  **Set Data Path**: In the `train.py` script, set the `--data-path` argument to the absolute path of your image dataset folder.
+2.  **Download Weights**: Download the pre-trained weights. Download links for each model variant are provided in the `model.py` file. Download the weights corresponding to the specific model you intend to use.
+3.  **Set Weight Path**: In the `train.py` script, set the `--weights` argument to the path of the downloaded pre-trained weights.
+4.  **Start Training**: Once `--data-path` and `--weights` are configured, run the `train.py` script to begin training. (Note: A `class_indices.json` file will be automatically generated during the process).
+5.  **Configure Prediction**: In the `predict.py` script, import the same model architecture used for training. Set `model_weight_path` to the path of your trained model weights (default location is usually the `weights` folder).
+6.  **Set Inference Path**: In the `predict.py` script, set `img_path` to the absolute path of the folder containing the images you want to predict. The script will generate a `results.csv` file.
+7.  **Run Prediction**: After setting `model_weight_path` and `img_path`, run the `predict.py` script to perform inference.
 
 ## Results and Pre-trained Models
+
 ### ImageNet-1K FCMAE pre-trained weights (*self-supervised*)
 | name | resolution | #params | model |
 |:---:|:---:|:---:|:---:|
